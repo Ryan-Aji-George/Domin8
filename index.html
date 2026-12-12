@@ -20,7 +20,7 @@ button,input,select,textarea{font:inherit;color:inherit;background:none;border:0
 button{cursor:pointer;transition:transform .25s var(--sp),background-color .3s var(--e),color .3s var(--e),opacity .3s,border-color .3s,box-shadow .3s}
 button:active{transform:scale(.96)}
 .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#v{padding:calc(var(--st) + 60px) 20px calc(var(--sb) + 110px);max-width:640px;margin:0 auto;min-height:100vh}
+#v{padding:calc(var(--st) + 16px) 20px calc(var(--sb) + 110px);max-width:640px;margin:0 auto;min-height:100vh}
 @keyframes pg{from{opacity:0}}
 .brand{display:flex;align-items:center;gap:9px;font-weight:750;font-size:17px;letter-spacing:-.03em}.brand span{width:24px;display:block}.brand svg{display:block}
 .greet{margin:-4px 2px 18px}.greet h1{font-size:34px;margin-top:2px}
@@ -38,13 +38,6 @@ button:active{transform:scale(.96)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr)}.trio>div{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}.trio>div+div:before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--ln)}
 .trio b{display:flex;align-items:center;gap:4px;font-size:21px;font-weight:750;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}.trio em{font-style:normal;font-size:11.5px;color:var(--mu);font-weight:550}.trio .bar{width:40px;height:3px;margin:3px 0 0}
 .rw small{font-size:.55em;color:var(--mu);font-weight:650;margin-left:1px}
-#tm{position:fixed;top:calc(var(--st) + 10px);left:50%;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 5px;background:rgba(24,24,27,.78);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-#tm .tr{position:relative;width:30px;height:30px;display:grid;place-items:center;color:var(--tx)}#tm .tr svg.ring{position:absolute;inset:0}#tm .tr .i{width:13px;height:13px;stroke-width:2.2}
-#tm .tr .fg{transition:stroke-dashoffset 1s linear}
-#tm .tt{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;min-width:44px;text-align:center}
-#tm .tx{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--mu);background:var(--s2);transition:opacity .25s,transform .25s var(--e)}#tm .tx .i{width:13px;height:13px}
-#tm.idle .tx{opacity:0;transform:scale(.6);pointer-events:none;width:0;margin-left:-8px}
-#tm.run{border-color:rgba(59,130,246,.35)}
 .qm{font:700 52px/0.6 Georgia,serif;color:var(--ac);height:22px}
 .today{margin-top:10px}.big{font-size:40px;font-weight:750;letter-spacing:-.05em;line-height:1.05;margin:2px 0 4px;font-variant-numeric:tabular-nums}.big span{font-size:20px;color:var(--mu);font-weight:650;letter-spacing:-.02em}
 .kv b{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:700;letter-spacing:-.03em}.kv span{font-size:12px;color:var(--mu);font-weight:500}
@@ -139,9 +132,8 @@ label.lb{display:block;font-size:12px;color:var(--mu);margin:16px 4px 7px;font-w
 .vw .im{flex:1;overflow:auto;padding:0 14px 14px}
 .vw img{width:100%;border-radius:14px;display:block;margin-bottom:12px;animation:vin .4s var(--e)}
 .vw .ft{padding:10px 14px calc(var(--sb) + 14px);display:flex;gap:8px}
-.toast{position:fixed;left:50%;top:calc(var(--st) + 60px);transform:translate(-50%,-10px) scale(.95);opacity:0;visibility:hidden;background:rgba(24,24,27,.92);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.08);padding:10px 16px;border-radius:999px;font-weight:600;font-size:13.5px;z-index:50;transition:transform .35s var(--e),opacity .25s,visibility 0s .35s;white-space:nowrap;display:flex;gap:8px;align-items:center;box-shadow:0 10px 28px rgba(0,0,0,.5);pointer-events:none;max-width:calc(100vw - 32px)}
-.toast .i{width:16px;height:16px}
-.toast.on{transform:translate(-50%,0) scale(1);opacity:1;visibility:visible;transition:transform .45s var(--sp),opacity .2s,visibility 0s}
+.toast{position:fixed;left:50%;top:calc(var(--st) + 14px);transform:translate(-50%,-170%) scale(.9);background:rgba(20,26,38,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--ln);padding:11px 18px;border-radius:16px;font-weight:650;font-size:14px;z-index:50;transition:transform .55s var(--sp);white-space:nowrap;display:flex;gap:9px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.toast.on{transform:translate(-50%,0) scale(1)}
 .toast .i{color:var(--ac2)}
 .toast.win{border-color:rgba(59,130,246,.5)}
 .hm{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px}
@@ -164,7 +156,7 @@ label.lb{display:block;font-size:12px;color:var(--mu);margin:16px 4px 7px;font-w
 </style>
 </head>
 <body>
-<div id="tm"></div><main id="v"></main>
+<main id="v"></main>
 <nav id="nav"></nav>
 <div class="sh" id="sh"><div class="sc" data-a="close"></div><div class="pn"><div class="gb"></div><div class="bd" id="bd"></div></div></div>
 <div class="vw" id="vw"></div>
@@ -318,7 +310,6 @@ if(!sel){const v=chs(0,T.f);h+=`<label class="lb">Chapters covered · ${T.chs.le
 return h+`</div><button class="btn" data-a="tsave" style="margin-top:22px">Save test</button>`}
 function setSheet(){return `<div class="flex"><div style="width:30px">${TRI}</div><h1 style="font-size:25px">Settings</h1><span class="sp"></span><button class="ib" data-a="close" aria-label="Close">${i('x')}</button></div>
 <h2>Boards year</h2>${seg('bY',[[1,'I PUC'],[2,'II PUC']],S.year,'ac')}<p class="mu xs" style="margin:8px 4px 0">The whole app follows this year for Boards. KCET always covers both years.</p>
-<h2>Timer duration <b>minutes</b></h2><input class="in" type="number" inputmode="numeric" min="1" max="300" data-in="tdur" value="${S.tm.dur}">
 <h2>Daily chapter target</h2><input class="in" type="number" inputmode="numeric" min="1" max="99" data-in="goal" value="${S.goal}">
 <h2>Your quotes</h2><textarea class="in" data-in="qs" placeholder="One quote per line. Leave empty to use built-in quotes.">${esc(S.qs.join('\n'))}</textarea>
 <h2>Default subtasks</h2><label class="lb" style="margin-top:0">Boards · one per line</label><textarea class="in" data-in="tpl" data-f="b">${esc(S.tpl.b.join('\n'))}</textarea><label class="lb">KCET · one per line</label><textarea class="in" data-in="tpl" data-f="k">${esc(S.tpl.k.join('\n'))}</textarea><button class="btn gh" data-a="apTpl" style="margin-top:10px">Apply to chapters not yet started</button>
@@ -328,7 +319,7 @@ function chSheetNew(){return `<div class="flex"><h1 style="font-size:25px">Add c
 
 /* Actions */
 function checkDone(r){if(r.t.length&&r.t.every(x=>x.d)&&!r.cc){r.cc=1;r.cy++;lg('c',1);S.xp+=100;haptic([15,40,25]);const c=S.log[today()].c;toast(c==S.goal?'Daily target smashed · keep going':'Round complete · +100 XP',1)}}
-const A={tmt:()=>{const t=S.tm;if(t.end){t.rem=Math.max(1,(t.end-Date.now())/1000);t.end=0}else{t.end=Date.now()+(t.rem||t.dur*60)*1000;t.rem=0;toast('Focus on. Phone away.')}haptic(10);save();tick()},tmr:()=>{S.tm.end=0;S.tm.rem=0;haptic(8);save();tick()},
+const A={
 nav:d=>{if(view===d.v){scrollTo({top:0,behavior:'smooth'});return}view=d.v;haptic(5);render(1)},close:closeSheet,set:()=>openSheet(setSheet),
 q:()=>{qi=(qi+1)%quotes().length;const e=$('#qt');if(e){e.textContent=quotes()[qi];e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw')}},
 bY:d=>{S.year=+d.v;save();rs();render()},
@@ -361,21 +352,13 @@ function addTest(t){S.tests.push({id:uid(),ts:Date.now(),...t});const p=t.sc/t.m
 const F={at:f=>{const v=f.n.value.trim();if(!v)return;const r=rec(openId,1);r.t.push({n:v,d:0});r.cc=r.cc&&r.t.every(x=>x.d)?1:0;f.n.value='';save();rs()},
 qt:f=>{const s=parseFloat(f.s.value);if(isNaN(s)||s<0||s>30)return toast('Enter a score 0–30');addTest({ty:'c',nm:'',ch:[openId.slice(2)],sc:s,mx:30,d:today()});f.s.value='';f.s.blur();rs()},
 nc:f=>{const n=f.n.value.trim();if(!n)return;const s=f.s.value,y=+f.y.value,id=s+y+'-c'+uid();S.cust.push({id,s,y,n});build();save();closeSheet();toast('Chapter added')}};
-const IN={tdur:e=>{const n=parseInt(e.value);if(n>0&&n<=300){S.tm.dur=n;if(!S.tm.end){S.tm.rem=0}save();tick()}},goal:e=>{const n=parseInt(e.value);if(n>0&&n<100){S.goal=n;save()}},nt:e=>{rec(openId,1).nt=e.value;save()},T:e=>{T[e.dataset.f]=e.value},qs:e=>{S.qs=e.value.split('\n').map(s=>s.trim()).filter(Boolean);qi=0;save()},tpl:e=>{const l=e.value.split('\n').map(s=>s.trim()).filter(Boolean);S.tpl[e.dataset.f]=l.length?l:DEF.tpl[e.dataset.f].slice();save()}};
-const TR=2*Math.PI*12.5;
-function tmLeft(){const t=S.tm;return t.end?Math.max(0,(t.end-Date.now())/1000):(t.rem||t.dur*60)}
-function tick(){const e=$('#tm');if(!e||!S)return;const t=S.tm,tot=t.dur*60,l=tmLeft(),run=!!t.end,idle=!run&&!t.rem;
-if(run&&l<=0){t.end=0;t.rem=0;save();S.xp+=Math.round(t.dur/5);toast('Session complete · '+t.dur+' min done',1);haptic([200,100,200,100,300]);return tick()}
-const sec=Math.ceil(l),m=Math.floor(sec/60),x=sec%60,txt=(m>59?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0'),off=(TR*(l/tot)).toFixed(2);
-if(!e.firstChild)e.innerHTML=`<button class="tr" data-a="tmt" aria-label="Start or pause timer"><svg class="ring" width="30" height="30"><circle class="bg" stroke-width="3" cx="15" cy="15" r="12.5"/><circle class="fg" stroke-width="3" cx="15" cy="15" r="12.5" stroke-dasharray="${TR.toFixed(2)}"/></svg><span class="pi"></span></button><span class="tt" data-a="tmt"></span><button class="tx" data-a="tmr" aria-label="Reset timer">${i('redo')}</button>`;
-e.className=run?'run':idle?'idle':'';e.querySelector('.fg').setAttribute('stroke-dashoffset',off);e.querySelector('.tt').textContent=txt;const pi=e.querySelector('.pi'),want=run?'p':'s';if(pi.dataset.s!==want){pi.dataset.s=want;pi.innerHTML=run?'<svg class="i" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>':'<svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5.5v13l10.5-6.5z"/></svg>'}}
-setInterval(tick,1000);
+const IN={goal:e=>{const n=parseInt(e.value);if(n>0&&n<100){S.goal=n;save()}},nt:e=>{rec(openId,1).nt=e.value;save()},T:e=>{T[e.dataset.f]=e.value},qs:e=>{S.qs=e.value.split('\n').map(s=>s.trim()).filter(Boolean);qi=0;save()},tpl:e=>{const l=e.value.split('\n').map(s=>s.trim()).filter(Boolean);S.tpl[e.dataset.f]=l.length?l:DEF.tpl[e.dataset.f].slice();save()}};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=F[e.target.dataset.f];f&&f(e.target)});
 document.addEventListener('input',e=>{const f=IN[e.target.dataset.in];f&&f(e.target)});
 document.addEventListener('visibilitychange',()=>{if(!S)return;if(document.hidden){clearTimeout(saveT);kvSet('s',S)}else render()});
-function norm(o){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),o||{});s.tpl={...DEF.tpl,...s.tpl};s.year=s.year==2?2:1;s.tm=Object.assign({dur:30,end:0,rem:0},s.tm||{});s.goal=Math.min(99,Math.max(1,parseInt(s.goal)||3));if(!Array.isArray(s.qs))s.qs=[];s.cust=(s.cust||[]).filter(c=>SUB[c.s]);return s}
-(async()=>{try{S=norm(await kvGet('s'))}catch(e){S=norm({});toast('Storage unavailable')}qi=Math.floor(Math.random()*quotes().length);build();nav();tick();$('#v').innerHTML=V[view]();stag($('#v'));$('#v').classList.add('ven');navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})})();
+function norm(o){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),o||{});s.tpl={...DEF.tpl,...s.tpl};s.year=s.year==2?2:1;s.goal=Math.min(99,Math.max(1,parseInt(s.goal)||3));if(!Array.isArray(s.qs))s.qs=[];s.cust=(s.cust||[]).filter(c=>SUB[c.s]);return s}
+(async()=>{try{S=norm(await kvGet('s'))}catch(e){S=norm({});toast('Storage unavailable')}qi=Math.floor(Math.random()*quotes().length);build();nav();$('#v').innerHTML=V[view]();stag($('#v'));$('#v').classList.add('ven');navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})})();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
