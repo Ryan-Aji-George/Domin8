@@ -38,6 +38,14 @@ button:active{transform:scale(.96)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr)}.trio>div{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}.trio>div+div:before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--ln)}
 .trio b{display:flex;align-items:center;gap:4px;font-size:21px;font-weight:750;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}.trio em{font-style:normal;font-size:11.5px;color:var(--mu);font-weight:550}.trio .bar{width:40px;height:3px;margin:3px 0 0}
 .rw small{font-size:.55em;color:var(--mu);font-weight:650;margin-left:1px}
+#tm{position:fixed;top:calc(var(--st) + 22px);right:max(20px,calc((100vw - 640px)/2 + 20px));height:42px;width:126px;z-index:25;display:flex;align-items:center;gap:6px;padding:0 6px 0 5px;background:rgba(19,19,22,.82);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:border-color .3s}
+#tm .tr{position:relative;width:32px;height:32px;flex:none;display:grid;place-items:center;color:var(--tx)}#tm .tr svg.ring{position:absolute;inset:0}#tm .tr .pi{position:absolute;inset:4px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;transition:background .3s}#tm.run .tr .pi{background:rgba(59,130,246,.16)}#tm .pi svg{width:12px;height:12px;display:block;fill:currentColor;animation:pop .35s var(--e)}#tm .tx svg{width:14px;height:14px;display:block}#tm .tx{display:grid;place-items:center}
+#tm .tr .fg{transition:stroke-dashoffset 1s linear}
+#tm .tt{flex:1;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;text-align:center}
+#tm .tx{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--mu);background:var(--s2);transition:opacity .25s,transform .25s var(--e)}#tm .tx .i{width:13px;height:13px}
+#tm.idle .tx{opacity:.3;pointer-events:none}
+.top>.ib:last-child,.bd>.flex:first-child>.ib:last-child{margin-right:136px}
+#tm.run{border-color:rgba(59,130,246,.35)}
 .qm{font:700 52px/0.6 Georgia,serif;color:var(--ac);height:22px}
 .today{margin-top:10px}.big{font-size:40px;font-weight:750;letter-spacing:-.05em;line-height:1.05;margin:2px 0 4px;font-variant-numeric:tabular-nums}.big span{font-size:20px;color:var(--mu);font-weight:650;letter-spacing:-.02em}
 .kv b{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:700;letter-spacing:-.03em}.kv span{font-size:12px;color:var(--mu);font-weight:500}
@@ -50,7 +58,7 @@ button:active{transform:scale(.96)}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 @keyframes fd{from{opacity:0}}
 
-.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 22px;min-height:42px}
 .hi{color:var(--mu);font-size:13px;font-weight:500}
 h1{font-size:30px;font-weight:750;letter-spacing:-.04em;line-height:1.1}
 h2{font-size:12px;font-weight:650;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin:30px 4px 12px;display:flex;justify-content:space-between;align-items:center}
@@ -107,7 +115,7 @@ nav button:active .i{transform:scale(.85)}
 .sh .pn{position:absolute;inset:0;max-width:640px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;opacity:0;transform:translateX(28px);transition:opacity .28s ease,transform .45s var(--e)}
 .sh.on{pointer-events:auto;visibility:visible;transition:none}.sh.on .sc{opacity:1}.sh.on .pn{transform:none;opacity:1}
 .gb{display:none}
-.bd{flex:1;overflow-y:auto;padding:calc(var(--st) + 14px) 20px calc(var(--sb) + 32px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.bd{flex:1;overflow-y:auto;padding:calc(var(--st) + 22px) 20px calc(var(--sb) + 32px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .bd.sw>*{animation:rise .5s var(--e) both}
 .tk{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--ln)}
 .cb{width:25px;height:25px;border-radius:8px;border:1.6px solid #34405A;display:grid;place-items:center;flex:none;transition:background-color .3s var(--e),border-color .3s}
@@ -132,8 +140,9 @@ label.lb{display:block;font-size:12px;color:var(--mu);margin:16px 4px 7px;font-w
 .vw .im{flex:1;overflow:auto;padding:0 14px 14px}
 .vw img{width:100%;border-radius:14px;display:block;margin-bottom:12px;animation:vin .4s var(--e)}
 .vw .ft{padding:10px 14px calc(var(--sb) + 14px);display:flex;gap:8px}
-.toast{position:fixed;left:50%;top:calc(var(--st) + 14px);transform:translate(-50%,-170%) scale(.9);background:rgba(20,26,38,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--ln);padding:11px 18px;border-radius:16px;font-weight:650;font-size:14px;z-index:50;transition:transform .55s var(--sp);white-space:nowrap;display:flex;gap:9px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
-.toast.on{transform:translate(-50%,0) scale(1)}
+.toast{position:fixed;left:50%;top:calc(var(--st) + 74px);transform:translate(-50%,-10px) scale(.95);opacity:0;visibility:hidden;background:rgba(24,24,27,.92);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.08);padding:10px 16px;border-radius:999px;font-weight:600;font-size:13.5px;z-index:50;transition:transform .35s var(--e),opacity .25s,visibility 0s .35s;white-space:nowrap;display:flex;gap:8px;align-items:center;box-shadow:0 10px 28px rgba(0,0,0,.5);pointer-events:none;max-width:calc(100vw - 32px)}
+.toast .i{width:16px;height:16px}
+.toast.on{transform:translate(-50%,0) scale(1);opacity:1;visibility:visible;transition:transform .45s var(--sp),opacity .2s,visibility 0s}
 .toast .i{color:var(--ac2)}
 .toast.win{border-color:rgba(59,130,246,.5)}
 .hm{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px}
@@ -156,7 +165,7 @@ label.lb{display:block;font-size:12px;color:var(--mu);margin:16px 4px 7px;font-w
 </style>
 </head>
 <body>
-<main id="v"></main>
+<div id="tm"></div><main id="v"></main>
 <nav id="nav"></nav>
 <div class="sh" id="sh"><div class="sc" data-a="close"></div><div class="pn"><div class="gb"></div><div class="bd" id="bd"></div></div></div>
 <div class="vw" id="vw"></div>
@@ -243,10 +252,10 @@ return `<header class="top"><div class="brand"><span>${TRI}</span>Domin8</div><b
 ${w.length?`<h2>Fix these</h2><div>`+w.map(x=>`<button class="row" data-a="open" data-k="k:${x.id}"><span class="dot" style="--c:${SUB[CH[x.id].s][1]}"></span><div class="sp rn">${esc(CH[x.id].n)}</div><span class="pill p1">${pc(x.p)}</span></button>`).join('')+'</div>':''}
 <h2>Assignments pending</h2><div class="g2" style="margin:0"><button class="card tile" data-a="nav" data-v="boards"><span class="ti" style="--t:#F5A524">${i('file',18)}</span><b>${pb}</b><span class="l">Board</span></button><button class="card tile" data-a="nav" data-v="kcet"><span class="ti" style="--t:#60A5FA">${i('file',18)}</span><b>${pk}</b><span class="l">KCET</span></button></div>`},
 boards(){const all=bK(),sk=bK(bSub);
-return `<header class="top"><div><div class="hi">${yl(S.year)} · year set in settings</div><h1>Boards</h1></div><button class="ib" data-a="set">${i('sl')}</button></header>
+return `<header class="top"><h1>Boards</h1><button class="ib" data-a="set">${i('sl')}</button></header>
 <div class="card flex" style="margin-bottom:14px">${ring(mast(all),66)}<div class="sp">${SS.map(s=>sbar(SUB[s][0],mast(bK(s)),s)).join('')}</div></div>
 ${subSeg('bS',bSub)}<div class="fx" data-k="b${bSub}${S.year}" style="margin-top:12px"><h2 style="margin-top:8px">${SUB[bSub][0]} <b>${sk.filter(k=>cf(k)>=5).length}/${sk.length} mastered</b></h2>${units('b',bSub,S.year)}<button class="btn gh" data-a="addCh" style="margin-top:4px">${i('plus',18)} Add chapter</button></div>`},
-kcet(){let h=`<header class="top"><div><div class="hi">Target: rank under 100</div><h1>KCET</h1></div><button class="ib" data-a="set">${i('sl')}</button></header>${seg('kM',[['ch','Chapters'],['t','Tests']],kMode,'ac')}`;
+kcet(){let h=`<header class="top"><h1>KCET</h1><button class="ib" data-a="set">${i('sl')}</button></header>${seg('kM',[['ch','Chapters'],['t','Tests']],kMode,'ac')}`;
 if(kMode=='ch'){h+=`<div class="fx" data-k="kch"><div class="card flex" style="margin:8px 0 14px">${ring(mast(kK()),66)}<div class="sp">${SS.map(s=>sbar(SUB[s][0],mast(kK(s)),s)).join('')}</div></div>${subSeg('kS',kSub)}<div class="fx" data-k="k${kSub}" style="margin-top:12px">`;
 for(const y of [1,2]){const a=chs(y,kSub).map(c=>'k:'+c.id);h+=`<h2 style="margin-top:${y==1?8:26}px">${yl(y)} <b>${pc(mast(a))}</b></h2>`+units('k',kSub,y,y==1?0:UNITS[kSub+1].length)}h+='</div></div>'}
 else{const ts=[...S.tests].sort((a,b)=>b.d.localeCompare(a.d)||b.ts-a.ts),av=subAvg();
@@ -258,7 +267,7 @@ stats(){const L=S.log,tot=Object.values(L).reduce((a,x)=>({t:a.t+(x.t||0),c:a.c+
 const ts=[...S.tests].sort((a,b)=>a.d.localeCompare(b.d)||a.ts-b.ts).slice(-20),w=weak().slice(0,5),lc=kK().filter(k=>{const r=S.ch[k];return r&&r.cf&&r.cf<=2}).slice(0,6),av=subAvg();
 let line='<div class="emp">Log tests to see your trend.</div>';if(ts.length>1){const W=300,H=100,pts=ts.map((t,x)=>[x/(ts.length-1)*W,H-(t.sc/t.mx)*H*.9-5]);const pl=pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');line=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;overflow:visible"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity=".3"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${pl} ${W},${H}" fill="url(#ar)"/><polyline points="${pl}" fill="none" stroke="#60A5FA" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.8" fill="#EAF0FA"/>`).join('')}</svg>`}
 const d=new Date();d.setDate(d.getDate()-d.getDay()-14*7);let hm='';for(let x=0;x<105;x++){const l=L[dk(d)],v=l?(l.t||0)+(l.c||0)*5:0;hm+=`<i class="${v>=20?'lv4':v>=10?'lv3':v>=4?'lv2':v>0?'lv1':''}"></i>`;d.setDate(d.getDate()+1)}
-return `<header class="top"><div><div class="hi">Where to improve</div><h1>Stats</h1></div><button class="ib" data-a="set">${i('sl')}</button></header>
+return `<header class="top"><h1>Stats</h1><button class="ib" data-a="set">${i('sl')}</button></header>
 <div class="g3" style="margin:0"><div class="card st"><div class="n" style="margin:0">${tot.c}</div><div class="l">Rounds</div></div><div class="card st"><div class="n" style="margin:0">${tot.t}</div><div class="l">Tasks</div></div><div class="card st"><div class="n" style="margin:0">${S.tests.length}</div><div class="l">Tests</div></div></div>
 <h2>Activity · 15 weeks</h2><div class="card"><div class="hm">${hm}</div></div>
 <h2>Test trend <b>${ts.length?pc(ts.reduce((a,t)=>a+t.sc/t.mx,0)/ts.length)+' avg':''}</b></h2><div class="card">${line}</div>
@@ -281,8 +290,8 @@ function closeSheet(){if(history.state&&history.state.sh)history.back();else hid
 addEventListener('popstate',()=>{if($('#vw').classList.contains('on')){closeVw();history.pushState({sh:1},'');return}if(sh.classList.contains('on'))hideSheet()});
 function openCh(k){openId=k;qsHTML='';rec(k,1);save();openSheet(chSheet)}
 function chSheet(){const k=openId,c=CH[k.slice(2)],r=rec(k,1),dn=r.t.filter(x=>x.d).length,kc=k[0]=='k',tt=S.tests.filter(t=>t.ch.includes(c.id)),u=UNITS[c.s+c.y].find(u=>u.c.includes(c)),tp=r.t.length?dn/r.t.length:0;
-return `<div class="flex"><span class="dot" style="--c:${SUB[c.s][1]}"></span><span class="mu xs b6" style="letter-spacing:.07em">${kc?'KCET':'BOARDS'} · ${SUB[c.s][0].toUpperCase()} · ${yl(c.y)}</span><span class="sp"></span><button class="ib" data-a="close" aria-label="Close">${i('x')}</button></div>
-<h1 style="font-size:25px;margin:10px 0 2px">${esc(c.n)}</h1><div class="mu sm" style="margin-bottom:18px">${u?esc(u.n):''}</div>
+return `<div class="flex"><button class="ib" data-a="close" aria-label="Close">${i('x')}</button></div><div class="flex" style="gap:8px;margin-top:22px"><span class="dot" style="--c:${SUB[c.s][1]}"></span><span class="mu xs b6" style="letter-spacing:.07em">${kc?'KCET':'BOARDS'} · ${SUB[c.s][0].toUpperCase()} · ${yl(c.y)}</span></div>
+<h1 style="font-size:28px;line-height:1.15;margin:8px 0 4px;text-wrap:balance">${esc(c.n)}</h1><div class="mu sm" style="margin-bottom:18px">${u?esc(u.n):''}</div>
 <div class="card"><div class="flex">${ring(r.cf/5,66,r.cf+'/5',SUB[c.s][1],6)}<div class="sp"><div class="b6">Confidence</div><div class="mu sm">${['Rate honestly. This is your progress.','Shaky. Revisit soon.','Getting there.','Solid. Push to mastery.','Strong. One more pass.','Mastered. Keep it sharp.'][r.cf]}</div></div></div><div class="cfb" style="margin-top:14px">${[1,2,3,4,5].map(n=>`<button class="${r.cf>=n?'on':''}${n==popN?' pk':''}" data-a="cf" data-n="${n}">${n}</button>`).join('')}</div></div>
 <h2>Round ${r.cy+1} tasks <b>${dn}/${r.t.length}</b></h2><div class="card" style="padding:4px 16px 2px"><div class="bar" style="margin:10px 0 4px"><i style="width:${(tp*100).toFixed(1)}%"></i></div>${r.t.map((t,x)=>`<div class="tk ${t.d?'d':''}"><button class="cb" data-a="tk" data-i="${x}" aria-label="toggle">${i('check')}</button><button class="tn" data-a="tk" data-i="${x}">${esc(t.n)}</button><button class="x" data-a="dt" data-i="${x}">${i('x',16)}</button></div>`).join('')}
 <form data-f="at" class="flex" style="padding:12px 0;gap:8px"><input class="in" name="n" placeholder="Add a subtask" autocomplete="off"><button class="ib">${i('plus')}</button></form></div>
@@ -302,24 +311,26 @@ v.innerHTML=`<div class="vb"><button class="ib" data-a="cvw">${i('x')}</button><
 <div class="ft">${o.a?(o.rv?'':`<button class="btn" data-a="rv">${i('eye',18)} Reveal answer</button>`):`<button class="btn gh" data-a="addA">${i('cam',18)} Add answer</button>`}<button class="btn ${o.m?'':'gh'}" data-a="mq">${i('check',18)} ${o.m?'Mastered':'Mark mastered'}</button></div>`;v.classList.add('on')}
 function closeVw(){const v=$('#vw');v.classList.remove('on');v.innerHTML='';VQ=null;loadQs()}
 const clean=o=>{const{rv,...s}=o;return s};
-function tSheet(){const sel=T.ty=='c';let h=`<div class="flex"><h1 style="font-size:25px">Log test</h1><span class="sp"></span><button class="ib" data-a="close" aria-label="Close">${i('x')}</button></div><div style="margin-top:16px">${seg('tty',[['c','Chapter test'],['m','Mock / combo']],T.ty,'ac')}</div><div class="fx" data-k="t${T.ty}">`;
+function tSheet(){const sel=T.ty=='c';let h=`<div class="flex"><h1 style="font-size:28px">Log test</h1><span class="sp"></span><button class="ib" data-a="close" aria-label="Close">${i('x')}</button></div><div style="margin-top:16px">${seg('tty',[['c','Chapter test'],['m','Mock / combo']],T.ty,'ac')}</div><div class="fx" data-k="t${T.ty}">`;
 if(sel)h+=`<label class="lb">Chapter</label><select class="in" data-in="T" data-f="c1"><option value="">Select chapter</option>${SS.map(s=>[1,2].map(y=>`<optgroup label="${SUB[s][0]} · ${yl(y)}">${chs(y,s).map(c=>`<option value="${c.id}"${T.c1==c.id?' selected':''}>${esc(c.n)}</option>`).join('')}</optgroup>`).join('')).join('')}</select>`;
 else h+=`<label class="lb">Name</label><input class="in" data-in="T" data-f="nm" value="${esc(T.nm)}" placeholder="e.g. Full mock 4, PCM combo">`;
 h+=`<div class="g2" style="margin:0"><div><label class="lb">Score</label><input class="in" type="number" inputmode="decimal" step="0.5" data-in="T" data-f="sc" value="${esc(T.sc)}"></div><div><label class="lb">Out of</label><input class="in" type="number" inputmode="decimal" data-in="T" data-f="mx" value="${esc(T.mx)}"></div></div><label class="lb">Date</label><input class="in" type="date" data-in="T" data-f="d" value="${T.d}">`;
 if(!sel){const v=chs(0,T.f);h+=`<label class="lb">Chapters covered · ${T.chs.length} selected</label>${subSeg('tf',T.f)}<div class="fx" data-k="tf${T.f}"><button class="pill" data-a="tall" style="margin:8px 0 4px;padding:7px 12px">${v.every(c=>T.chs.includes(c.id))?'Clear':'Select'} all ${SUB[T.f][0]}</button>${v.map(c=>`<button class="cl ${T.chs.includes(c.id)?'d':''}" data-a="tc" data-id="${c.id}"><span class="cb">${i('check')}</span><span class="sp">${esc(c.n)}</span><span class="mu xs">${c.y==1?'I':'II'}</span></button>`).join('')}</div>`}
 return h+`</div><button class="btn" data-a="tsave" style="margin-top:22px">Save test</button>`}
-function setSheet(){return `<div class="flex"><div style="width:30px">${TRI}</div><h1 style="font-size:25px">Settings</h1><span class="sp"></span><button class="ib" data-a="close" aria-label="Close">${i('x')}</button></div>
+function setSheet(){return `<div class="flex"><h1 style="font-size:28px">Settings</h1><span class="sp"></span><button class="ib" data-a="close" aria-label="Close">${i('x')}</button></div>
 <h2>Boards year</h2>${seg('bY',[[1,'I PUC'],[2,'II PUC']],S.year,'ac')}<p class="mu xs" style="margin:8px 4px 0">The whole app follows this year for Boards. KCET always covers both years.</p>
+<h2>Timer duration <b>minutes</b></h2><input class="in" type="number" inputmode="numeric" min="1" max="300" data-in="tdur" value="${S.tm.dur}">
 <h2>Daily chapter target</h2><input class="in" type="number" inputmode="numeric" min="1" max="99" data-in="goal" value="${S.goal}">
 <h2>Your quotes</h2><textarea class="in" data-in="qs" placeholder="One quote per line. Leave empty to use built-in quotes.">${esc(S.qs.join('\n'))}</textarea>
 <h2>Default subtasks</h2><label class="lb" style="margin-top:0">Boards · one per line</label><textarea class="in" data-in="tpl" data-f="b">${esc(S.tpl.b.join('\n'))}</textarea><label class="lb">KCET · one per line</label><textarea class="in" data-in="tpl" data-f="k">${esc(S.tpl.k.join('\n'))}</textarea><button class="btn gh" data-a="apTpl" style="margin-top:10px">Apply to chapters not yet started</button>
-<h2>Backup</h2><div class="g2" style="margin:0"><button class="btn gh" data-a="exp">${i('dl',18)} Export</button><button class="btn gh" data-a="imp">${i('ul',18)} Import</button></div><p class="mu xs" style="margin:8px 4px 0">Data stays on this device. Export weekly; it includes your question images.</p>
+<h2>App</h2><button class="btn gh" data-a="refresh">${i('redo',18)} Refresh app</button><p class="mu xs" style="margin:8px 4px 0">Reloads and fetches the latest version. Your data is kept.</p>
+<h2>Backup</h2><div class="g2" style="margin:0"><button class="btn gh" data-a="exp">${i('dl',18)} Export</button><button class="btn gh" data-a="imp">${i('ul',18)} Import</button></div><p class="mu xs" style="margin:8px 4px 0">Data stays on this device. Export weekly: the file includes all progress, tests, notes, settings and question images. Import replaces everything with the file.</p>
 <button class="btn gh" data-a="reset" style="margin-top:26px;color:#F87171">${i('trash',18)} Reset everything</button><p class="mu xs" style="text-align:center;margin-top:18px">Domin8</p>`}
-function chSheetNew(){return `<div class="flex"><h1 style="font-size:25px">Add chapter</h1><span class="sp"></span><button class="ib" data-a="close" aria-label="Close">${i('x')}</button></div><form data-f="nc"><label class="lb">Chapter name</label><input class="in" name="n" required autocomplete="off"><div class="g2" style="margin:0"><div><label class="lb">Subject</label><select class="in" name="s">${SS.map(s=>`<option value="${s}"${bSub==s?' selected':''}>${SUB[s][0]}</option>`).join('')}</select></div><div><label class="lb">Year</label><select class="in" name="y"><option value="1"${S.year==1?' selected':''}>I PUC</option><option value="2"${S.year==2?' selected':''}>II PUC</option></select></div></div><button class="btn" style="margin-top:20px">Add chapter</button></form>`}
+function chSheetNew(){return `<div class="flex"><h1 style="font-size:28px">Add chapter</h1><span class="sp"></span><button class="ib" data-a="close" aria-label="Close">${i('x')}</button></div><form data-f="nc"><label class="lb">Chapter name</label><input class="in" name="n" required autocomplete="off"><div class="g2" style="margin:0"><div><label class="lb">Subject</label><select class="in" name="s">${SS.map(s=>`<option value="${s}"${bSub==s?' selected':''}>${SUB[s][0]}</option>`).join('')}</select></div><div><label class="lb">Year</label><select class="in" name="y"><option value="1"${S.year==1?' selected':''}>I PUC</option><option value="2"${S.year==2?' selected':''}>II PUC</option></select></div></div><button class="btn" style="margin-top:20px">Add chapter</button></form>`}
 
 /* Actions */
 function checkDone(r){if(r.t.length&&r.t.every(x=>x.d)&&!r.cc){r.cc=1;r.cy++;lg('c',1);S.xp+=100;haptic([15,40,25]);const c=S.log[today()].c;toast(c==S.goal?'Daily target smashed · keep going':'Round complete · +100 XP',1)}}
-const A={
+const A={tmt:()=>{const t=S.tm;if(t.end){t.rem=Math.max(1,(t.end-Date.now())/1000);t.end=0}else{t.end=Date.now()+(t.rem||t.dur*60)*1000;t.rem=0;toast('Focus on. Phone away.')}haptic(10);save();tick()},tmr:()=>{S.tm.end=0;S.tm.rem=0;haptic(8);save();tick()},
 nav:d=>{if(view===d.v){scrollTo({top:0,behavior:'smooth'});return}view=d.v;haptic(5);render(1)},close:closeSheet,set:()=>openSheet(setSheet),
 q:()=>{qi=(qi+1)%quotes().length;const e=$('#qt');if(e){e.textContent=quotes()[qi];e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw')}},
 bY:d=>{S.year=+d.v;save();rs();render()},
@@ -345,20 +356,37 @@ tst:d=>{const t=S.tests.find(x=>x.id==d.id);if(t&&confirm('Delete this test reco
 addCh:()=>openSheet(chSheetNew),
 delCh:()=>{const id=openId.slice(2);if(!confirm('Delete this custom chapter and its progress?'))return;S.cust=S.cust.filter(c=>c.id!=id);delete S.ch['b:'+id];delete S.ch['k:'+id];S.tests.forEach(t=>t.ch=t.ch.filter(c=>c!=id));S.tests=S.tests.filter(t=>t.ch.length);build();save();closeSheet()},
 apTpl:()=>{let n=0;for(const k in S.ch){const r=S.ch[k];if(!r.cy&&!r.t.some(x=>x.d)){r.t=S.tpl[k[0]].map(n=>({n,d:0}));n++}}save();toast('Updated '+n+' chapters')},
-exp:async()=>{toast('Preparing backup');const im=await imgAll(),rd=b=>b?new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)}):null;const imgs=[];for(const o of im)imgs.push({...o,q:await rd(o.q),a:await rd(o.a)});const b=new Blob([JSON.stringify({app:'domin8',v:3,S,imgs})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='domin8-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},
-imp:()=>{const f=$('#fj');f.value='';f.onchange=async()=>{try{const j=JSON.parse(await f.files[0].text());if(j.app!='domin8'||!j.S)throw 0;if(!confirm('Replace all current data with this backup?'))return;await tx('img','readwrite',s=>s.clear());const tb=async u=>u?await(await fetch(u)).blob():null;for(const o of j.imgs||[])await imgPut({...o,q:await tb(o.q),a:await tb(o.a)});S=norm(j.S);build();await kvSet('s',S);closeSheet();toast('Backup restored',1)}catch(e){toast('Invalid backup file')}};f.click()},
-reset:async()=>{if(!confirm('Erase ALL progress, tests and images?')||!confirm('Really? This cannot be undone.'))return;await tx('img','readwrite',s=>s.clear());S=norm({});build();await kvSet('s',S);closeSheet();toast('Fresh start')}};
+exp:async()=>{try{toast('Preparing backup');clearTimeout(saveT);await kvSet('s',S);const im=await imgAll(),rd=b=>b?new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>j(f.error);f.readAsDataURL(b)}):null;const parts=['{"app":"domin8","v":4,"at":'+Date.now()+',"S":'+JSON.stringify(S)+',"imgs":['];for(let x=0;x<im.length;x++){const o=im[x];parts.push((x?',':'')+JSON.stringify({...o,q:await rd(o.q),a:await rd(o.a)}))}parts.push(']}');const name='domin8-backup-'+today()+'.json',blob=new Blob(parts,{type:'application/json'}),ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&navigator.canShare){const file=new File([blob],name,{type:'application/json'});if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Domin8 backup'});toast('Backup ready · '+im.length+' images')}catch(e){if(e.name!='AbortError')toast('Share failed')}return}}
+const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Exported · '+im.length+' images')}catch(e){toast('Export failed')}},
+imp:()=>{const f=$('#fj');f.value='';f.onchange=async()=>{const file=f.files[0];if(!file)return;let j;try{j=JSON.parse(await file.text())}catch(e){return toast('Not a valid backup file')}
+if(!j||j.app!='domin8'||!j.S||typeof j.S!='object')return toast('Not a Domin8 backup');
+let imgs;try{imgs=(j.imgs||[]).filter(o=>o&&o.id&&o.k&&o.q).map(o=>({...o,q:du2b(o.q),a:o.a?du2b(o.a):null}))}catch(e){return toast('Backup images are damaged')}
+const ns=norm(j.S),nc=Object.keys(ns.ch||{}).length;if(!confirm(`Replace ALL current data with this backup?\n\n${nc} chapter records · ${(ns.tests||[]).length} tests · ${imgs.length} images`))return;
+try{const d=await DB;await new Promise((res,rej)=>{const t=d.transaction(['kv','img'],'readwrite'),ks=t.objectStore('kv'),is=t.objectStore('img');ks.put(S,'prev');is.clear();imgs.forEach(o=>is.put(o));ks.put(ns,'s');t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error)})}catch(e){return toast('Import failed · nothing changed')}
+clearTimeout(saveT);S=ns;build();UR.forEach(URL.revokeObjectURL);UR.clear();qsHTML='';closeSheet();tick();toast('Backup restored · '+imgs.length+' images',1)};f.click()},
+refresh:async()=>{toast('Refreshing');clearTimeout(saveT);try{await kvSet('s',S)}catch(e){}try{if(navigator.onLine){const rg=navigator.serviceWorker&&navigator.serviceWorker.getRegistrations?await navigator.serviceWorker.getRegistrations():[];await Promise.all(rg.map(r=>r.update().catch(()=>{})));if(window.caches)await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}}catch(e){}setTimeout(()=>location.reload(),250)},
+reset:async()=>{if(!confirm('Erase ALL progress, tests and images?')||!confirm('Really? This cannot be undone.'))return;await tx('img','readwrite',s=>s.clear());S=norm({});build();await kvSet('s',S);UR.clear();closeSheet();tick();toast('Fresh start')}};
 function addTest(t){S.tests.push({id:uid(),ts:Date.now(),...t});const p=t.sc/t.mx;S.xp+=20;lg('t',1);save();haptic(12);toast(pc(p)+(p>=.9?' · elite':p>=.7?' · keep climbing':' · fix the gaps'),p>=.9)}
 const F={at:f=>{const v=f.n.value.trim();if(!v)return;const r=rec(openId,1);r.t.push({n:v,d:0});r.cc=r.cc&&r.t.every(x=>x.d)?1:0;f.n.value='';save();rs()},
 qt:f=>{const s=parseFloat(f.s.value);if(isNaN(s)||s<0||s>30)return toast('Enter a score 0–30');addTest({ty:'c',nm:'',ch:[openId.slice(2)],sc:s,mx:30,d:today()});f.s.value='';f.s.blur();rs()},
 nc:f=>{const n=f.n.value.trim();if(!n)return;const s=f.s.value,y=+f.y.value,id=s+y+'-c'+uid();S.cust.push({id,s,y,n});build();save();closeSheet();toast('Chapter added')}};
-const IN={goal:e=>{const n=parseInt(e.value);if(n>0&&n<100){S.goal=n;save()}},nt:e=>{rec(openId,1).nt=e.value;save()},T:e=>{T[e.dataset.f]=e.value},qs:e=>{S.qs=e.value.split('\n').map(s=>s.trim()).filter(Boolean);qi=0;save()},tpl:e=>{const l=e.value.split('\n').map(s=>s.trim()).filter(Boolean);S.tpl[e.dataset.f]=l.length?l:DEF.tpl[e.dataset.f].slice();save()}};
+const IN={tdur:e=>{const n=parseInt(e.value);if(n>0&&n<=300){S.tm.dur=n;if(!S.tm.end){S.tm.rem=0}save();tick()}},goal:e=>{const n=parseInt(e.value);if(n>0&&n<100){S.goal=n;save()}},nt:e=>{rec(openId,1).nt=e.value;save()},T:e=>{T[e.dataset.f]=e.value},qs:e=>{S.qs=e.value.split('\n').map(s=>s.trim()).filter(Boolean);qi=0;save()},tpl:e=>{const l=e.value.split('\n').map(s=>s.trim()).filter(Boolean);S.tpl[e.dataset.f]=l.length?l:DEF.tpl[e.dataset.f].slice();save()}};
+const TR=2*Math.PI*14.25;
+function tmLeft(){const t=S.tm;return t.end?Math.max(0,(t.end-Date.now())/1000):(t.rem||t.dur*60)}
+function tick(){const e=$('#tm');if(!e||!S)return;const t=S.tm,tot=t.dur*60,l=tmLeft(),run=!!t.end,idle=!run&&!t.rem;
+if(run&&l<=0){t.end=0;t.rem=0;save();S.xp+=Math.round(t.dur/5);toast('Session complete · '+t.dur+' min done',1);haptic([200,100,200,100,300]);return tick()}
+const sec=Math.ceil(l),m=Math.floor(sec/60),x=sec%60,txt=(m>59?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0'),off=(TR*(l/tot)).toFixed(2);
+if(!e.firstChild)e.innerHTML=`<button class="tr" data-a="tmt" aria-label="Start or pause timer"><svg class="ring" width="32" height="32"><circle class="bg" stroke-width="2.5" cx="16" cy="16" r="14.25"/><circle class="fg" stroke-width="2.5" cx="16" cy="16" r="14.25" stroke-dasharray="${TR.toFixed(2)}"/></svg><span class="pi"></span></button><span class="tt" data-a="tmt"></span><button class="tx" data-a="tmr" aria-label="Reset timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg></button>`;
+e.className=run?'run':idle?'idle':'';e.querySelector('.fg').setAttribute('stroke-dashoffset',off);e.querySelector('.tt').textContent=txt;const pi=e.querySelector('.pi'),want=run?'p':'s';if(pi.dataset.s!==want){pi.dataset.s=want;pi.innerHTML=run?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8.2 6.3c0-1.1 1.2-1.8 2.2-1.2l8.6 5.6c.9.6.9 1.9 0 2.5l-8.6 5.7c-1 .6-2.2-.1-2.2-1.2z"/></svg>'}}
+setInterval(tick,1000);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=F[e.target.dataset.f];f&&f(e.target)});
 document.addEventListener('input',e=>{const f=IN[e.target.dataset.in];f&&f(e.target)});
 document.addEventListener('visibilitychange',()=>{if(!S)return;if(document.hidden){clearTimeout(saveT);kvSet('s',S)}else render()});
-function norm(o){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),o||{});s.tpl={...DEF.tpl,...s.tpl};s.year=s.year==2?2:1;s.goal=Math.min(99,Math.max(1,parseInt(s.goal)||3));if(!Array.isArray(s.qs))s.qs=[];s.cust=(s.cust||[]).filter(c=>SUB[c.s]);return s}
-(async()=>{try{S=norm(await kvGet('s'))}catch(e){S=norm({});toast('Storage unavailable')}qi=Math.floor(Math.random()*quotes().length);build();nav();$('#v').innerHTML=V[view]();stag($('#v'));$('#v').classList.add('ven');navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})})();
+function du2b(u){if(typeof u!='string'||!u.startsWith('data:'))throw 0;const c=u.indexOf(','),h=u.slice(5,c),m=h.split(';')[0]||'image/jpeg',d=u.slice(c+1),bin=h.includes('base64')?atob(d):decodeURIComponent(d),a=new Uint8Array(bin.length);for(let x=0;x<bin.length;x++)a[x]=bin.charCodeAt(x);return new Blob([a],{type:m})}
+function norm(o){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),o||{});s.tpl={...DEF.tpl,...s.tpl};s.year=s.year==2?2:1;s.tm=Object.assign({dur:30,end:0,rem:0},s.tm||{});s.goal=Math.min(99,Math.max(1,parseInt(s.goal)||3));if(!Array.isArray(s.qs))s.qs=[];s.cust=(s.cust||[]).filter(c=>SUB[c.s]);return s}
+(async()=>{try{S=norm(await kvGet('s'))}catch(e){S=norm({});toast('Storage unavailable')}qi=Math.floor(Math.random()*quotes().length);build();nav();tick();$('#v').innerHTML=V[view]();stag($('#v'));$('#v').classList.add('ven');navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})})();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
